@@ -1,25 +1,16 @@
-#include <stack>
-#include <string>
-using namespace std;
 class Solution {
 public:
     bool isValid(string s) {
-        stack<char> st;
-        for (char ch : s) {
-            if (ch == '(' || ch == '[' || ch == '{') {
-                st.push(ch);
-            } 
+        stack<char> a;
+        for(char c:s){
+            if(c=='(' || c=='[' || c=='{') a.push(c);
             else{
-                if (st.empty()) {
-                    return false;
-                }
-                char t = st.top();
-                st.pop();
-                if (ch == ')' && t != '(') return false;
-                if (ch == ']' && t != '[') return false;
-                if (ch == '}' && t != '{') return false;
+                if(a.empty()) return false;
+                char t=a.top();
+                a.pop();
+                if((c==')' && t!='(') || (c==']' && t!='[') || (c=='}' && t!='{')) return false;
             }
         }
-        return st.empty();
+        return a.empty();
     }
 };
