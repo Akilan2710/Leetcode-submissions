@@ -1,7 +1,6 @@
 class Solution {
 public:
     int singleNonDuplicate(vector<int>& n) {
-        if(n.size()==1) return n[0];
         int l=0,r=n.size()-1,m;
         while(l<=r){
             m=l+(r-l)/2;
