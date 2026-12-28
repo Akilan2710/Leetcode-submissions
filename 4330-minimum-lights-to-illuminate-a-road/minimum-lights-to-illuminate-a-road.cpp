@@ -2,22 +2,26 @@ class Solution {
 public:
     int minLights(vector<int>& lights) {
         int n = lights.size();
-        vector<int> diff(n + 1), lit(n + 1);
-        for (int i = 0; i < n; ++i)
-            if (int v = lights[i]) {
-                diff[max(0, i - v)]++;
-                diff[min(n, i + v + 1)]--;
+        vector<int> d(n+1, 0);
+        for(int i=0;i<n;i++){
+            int x = lights[i];
+            if(x == 0)continue;
+            int l = max(0, i - x), r = min(n, i + x + 1);
+            d[l]++;
+            d[r]--;
+        }
+        int s = 0, z = 0, cnt = 0;
+        d.back() ++;
+        for(int i=0;i<=n;i++){
+            s += d[i];
+            if(s != 0){
+                cnt += (z + 2) / 3;
+                z = 0;
+            }else{
+                z ++;
             }
-
-        partial_sum(diff.begin(), diff.end(), lit.begin());
-        int ans = 0;
-        for (int i = 0; i < n;)
-            if (lit[i]) {
-                ++i;
-            } else {  // dark: a new bulb at i + 1 lights i, i + 1, i + 2
-                ++ans;
-                i += 3;
-            }
-        return ans;
+            d[i] = s;
+        }
+        return cnt;
     }
 };
