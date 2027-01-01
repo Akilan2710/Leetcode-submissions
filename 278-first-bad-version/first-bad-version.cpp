@@ -4,6 +4,7 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
+        if(isBadVersion(1)) return 1;
         int a=n,l=1,r=n,m;
         while(l<=r){
             int m=l+(r-l+1)/2;
